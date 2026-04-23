@@ -14,6 +14,9 @@ dependencies:
       - name: ansible.controller
         version: "4.7.10"
         source: private_hub_rh_certified
+      - name: amazon.aws
+        version: "11.2.0"
+        source: private_hub_rh_certified
 
 additional_build_steps:
   prepend_galaxy:
