@@ -65,7 +65,7 @@ spec:
           title: Collections
           type: array
           description: Add collections to be included in your execution environment definition file (optional).
-          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"}]
+          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"},{"name":"amazon.aws","source":"private_hub_rh_certified","version":"11.2.0"}]
           ui:field: CollectionsPicker
         advancedConfiguration:
           title: Advanced Configuration
