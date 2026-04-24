@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cmeyers-ee2
+  description: cmeyers-ee2
+  tags:
+    - execution-environment
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/managed-by-location: github.com?repo=cmeyers-ee2&owner=test-ee-builder-repos-5
+    ansible.io/scm-provider: github
+    backstage.io/source-template: template:default/cmeyers-ee-2
+spec:
+  type: execution-environment
+  owner: user:default/portal-user
+  lifecycle: production
